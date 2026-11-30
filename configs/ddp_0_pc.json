@@ -1,0 +1,71 @@
+{
+  "model": {
+    "size": "small",
+    "volume_patch_size": [
+      8,
+      8,
+      8
+    ],
+    "use_mask": false
+  },
+  "pretrained": {
+    "checkpoint": "small/neco/encoder_teacher.ckpt"
+  },
+  "data": {
+    "dataset_name": "PanCancerCT",
+    "crop_size": [
+      192,
+      192,
+      192
+    ],
+    "teacher_resize": [
+      336,
+      336
+    ],
+    "batch_size": 4,
+    "num_workers": 12
+  },
+  "distill_from": -1,
+  "optimizer": {
+    "type": "AdamW",
+    "params": {
+      "lr": 0.0,
+      "weight_decay": 0.05,
+      "patch_embed_lr_mult": 0.2,
+      "layerwise_decay": 0.9
+    }
+  },
+  "trainer": {
+    "accelerator": "gpu",
+    "accumulate_grad_batches": 2,
+    "benchmark": true,
+    "deterministic": false,
+    "devices": "auto",
+    "gradient_clip_val": 0.5,
+    "max_steps": 30000,
+    "num_nodes": 1,
+    "num_sanity_val_steps": 0,
+    "precision": "bf16-mixed",
+    "strategy": "auto",
+    "sync_batchnorm": false,
+    "val_check_interval": 2000,
+    "check_val_every_n_epoch": null,
+    "limit_val_batches": 20,
+    "log_every_n_steps": 25
+  },
+  "scheduler": [
+    [
+      "lr",
+      "CatSched(LinSched(1e-5, 2e-3), CosSched(2e-3, 1e-6), 0.05)"
+    ],
+    [
+      "weight_decay",
+      "CosSched(0.04, 0.40)"
+    ],
+    [
+      "rm_momentum",
+      "CatSched(CosSched(0.1, 0.0), ConstSched(0.0), 0.10)"
+    ]
+  ],
+  "seed": 0
+}

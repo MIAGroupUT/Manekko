@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: Please cite the paper if you use Manekko in your research.
+title: Manekko
+type: software
+authors:
+  - given-names: Puru
+    family-names: Vaish
+  - given-names: Michael
+    family-names: Baumgartner
+  - given-names: Tobias
+    family-names: Heimann
+  - given-names: Jelmer M.
+    family-names: Wolterink
+  - given-names: Christoph
+    family-names: Brune
+repository-code: https://github.com/MIAGroupUT/Manekko
+preferred-citation:
+  type: article
+  title: "Manekko: Training Small but Foundational 3D Medical Models by Mimicking Natural Vision Model Features"
+  authors:
+    - given-names: Puru
+      family-names: Vaish
+    - given-names: Michael
+      family-names: Baumgartner
+    - given-names: Tobias
+      family-names: Heimann
+    - given-names: Jelmer M.
+      family-names: Wolterink
+    - given-names: Christoph
+      family-names: Brune
+  journal: arXiv
+  year: 2026
+  doi: 10.48550/arXiv.2611.37538
+  url: https://arxiv.org/abs/2611.37538

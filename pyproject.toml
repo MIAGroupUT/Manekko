@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "manekko"
+version = "0.1.0"
+description = "3D medical foundation models trained with natural-image features"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dynamic-network-architectures==0.4.4",
+    "einops",
+    "lightning>=2.5",
+    "loguru",
+    "ml-collections",
+    "numpy>=1.26,<3",
+    "python-dotenv",
+    "safetensors>=0.8,<1",
+    "torch>=2.6,<3",
+    "torchvision",
+]
+
+[project.optional-dependencies]
+dev = ["ruff"]
+inference = ["huggingface-hub>=1.31,<3", "transformers==5.23.0"]
+segmentation = ["nnunetv2==2.8.1", "omegaconf"]
+
+[project.urls]
+Source = "https://github.com/MIAGroupUT/Manekko"
+Paper = "https://arxiv.org/abs/2611.37538"
+Models = "https://huggingface.co/collections/Tenbatsu2424/manekko-3d-volume-features-6afec9043062848ccb05469c"
+
+[tool.setuptools.packages.find]
+include = ["med_adapt*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"med_adapt.models.extended.dino3d.dinov2.configs" = ["*.yaml", "train/*.yaml"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F821", "F822", "F823", "I"]
